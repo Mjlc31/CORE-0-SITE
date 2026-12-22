@@ -1,77 +1,61 @@
-import { motion } from 'motion/react';
-import { Activity, Briefcase, Landmark, ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { PageHeader } from '../components/PageHeader';
+
+// Exemplos de aplicação, não cases: nada aqui afirma cliente atendido.
+const MARKETS = [
+  {
+    code: 'M—01',
+    title: 'Construção e engenharia',
+    pain: 'Orçamento numa planilha, compras no WhatsApp, medição no papel.',
+    brain: 'Obra, estoque, compras e equipe num painel só. O alerta de material chega antes de a frente parar.',
+  },
+  {
+    code: 'M—02',
+    title: 'Energia solar',
+    pain: 'Proposta montada à mão, CRM que ninguém atualiza, pós-venda sem histórico.',
+    brain: 'Dimensionamento, proposta e acompanhamento ligados. O vendedor fecha mais rápido e o dono enxerga o funil.',
+  },
+  {
+    code: 'M—03',
+    title: 'Serviços e distribuição',
+    pain: 'Pedido entra por cinco canais e ninguém sabe a margem do mês até fechar o caixa.',
+    brain: 'Pedidos, entregas e financeiro no mesmo núcleo. A margem aparece no dia, não no mês seguinte.',
+  },
+];
 
 export function Mercados() {
-  const markets = [
-    {
-      icon: <Landmark className="w-6 h-6 text-core-neon" />,
-      title: "Finanças & Banking",
-      description: "Sistemas de transação de alta frequência, reconciliação em tempo real e detecção de fraude com latência sub-milissegundo."
-    },
-    {
-      icon: <ShoppingCart className="w-6 h-6 text-core-neon" />,
-      title: "E-Commerce Enterprise",
-      description: "Arquiteturas capazes de suportar picos de tráfego extremos (Black Friday) sem degradação de performance."
-    },
-    {
-      icon: <Activity className="w-6 h-6 text-core-neon" />,
-      title: "Saúde & Healthtech",
-      description: "Processamento seguro de dados sensíveis (HIPAA compliance) e interoperabilidade de sistemas legados."
-    },
-    {
-      icon: <Briefcase className="w-6 h-6 text-core-neon" />,
-      title: "Logística & Supply Chain",
-      description: "Roteamento dinâmico, rastreamento global em tempo real e otimização de frota baseada em IA."
-    }
-  ];
-
   return (
-    <section className="min-h-screen pt-32 pb-20 relative z-10 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-1/3 left-1/4 w-1/2 h-1/2 bg-core-emerald/5 rounded-full blur-[150px] pointer-events-none" />
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="flex items-center gap-3 mb-8 border border-core-emerald/40 bg-core-emerald/10 px-5 py-2 backdrop-blur-sm w-fit">
-            <Briefcase className="w-4 h-4 text-core-neon" />
-            <span className="text-core-neon text-xs uppercase tracking-[0.3em] font-mono">Setores de Atuação</span>
-          </div>
+    <section className="pt-32 md:pt-40 pb-20 md:pb-28">
+      <div className="container mx-auto px-4 md:px-6">
+        <PageHeader
+          meta="CR—040 · Mercados"
+          title={<>Empresas que cresceram <span className="text-emerald">no improviso.</span></>}
+          lead="O setor muda, o padrão se repete: ferramentas que não conversam e gente boa fazendo trabalho de cola. Alguns exemplos do que um Company Brain resolve."
+        />
 
-          <h1 className="font-display text-5xl md:text-7xl font-black uppercase mb-6 tracking-tighter">
-            <span className="text-core-neon">Mercados</span> de Atuação
-          </h1>
-          <p className="font-mono text-gray-400 text-lg md:text-xl max-w-3xl mb-16 leading-relaxed">
-            Nossa engenharia não tem fronteiras de indústria. Onde há complexidade e necessidade de escala, a CORE opera.
-          </p>
+        <ul className="flex flex-col gap-4">
+          {MARKETS.map((m) => (
+            <li key={m.code} className="grid gap-6 rounded-[20px] border border-hairline bg-carbon p-6 md:p-8 md:grid-cols-[220px_1fr_1fr]">
+              <div>
+                <p className="meta">{m.code}</p>
+                <h2 className="mt-3 font-display font-semibold text-2xl leading-tight">{m.title}</h2>
+              </div>
+              <div>
+                <p className="meta">Hoje</p>
+                <p className="mt-2 text-ash leading-relaxed">{m.pain}</p>
+              </div>
+              <div>
+                <p className="meta">Com um Company Brain</p>
+                <p className="mt-2 text-bone leading-relaxed">{m.brain}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {markets.map((market, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="flex flex-col md:flex-row gap-6 border border-white/10 bg-white/[0.02] p-8 hover:bg-white/[0.04] hover:border-core-neon/30 transition-all duration-300 group"
-              >
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 flex items-center justify-center border border-core-neon/30 bg-core-neon/5 group-hover:bg-core-neon/20 transition-colors duration-300">
-                    {market.icon}
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-2xl font-display font-bold uppercase mb-3 text-white group-hover:text-core-neon transition-colors duration-300">{market.title}</h3>
-                  <p className="font-mono text-gray-400 leading-relaxed">
-                    {market.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+        <p className="mt-10 text-ash">
+          Seu setor não está aqui? O diagnóstico é o mesmo.{' '}
+          <Link to="/diagnostico" className="text-bone underline underline-offset-4 decoration-hairline hover:decoration-mint">Agende o seu</Link>.
+        </p>
       </div>
     </section>
   );

@@ -1,20 +1,17 @@
 import { HeroSection } from '../components/HeroSection';
-import { CoreAcronym } from '../components/CoreAcronym';
-import { BentoBox } from '../components/BentoBox';
-import { SocialProof } from '../components/SocialProof';
+import { Frankenstein } from '../components/Frankenstein';
+import { Modules } from '../components/Modules';
 import { ProcessSteps } from '../components/ProcessSteps';
-import { MarketStrategy } from '../components/MarketStrategy';
 import { MidPageCTA } from '../components/MidPageCTA';
 
+// Narrativa do Manifesto: problema → Company Brain → método → diagnóstico.
 export function Home() {
   return (
     <>
       <HeroSection />
-      <CoreAcronym />
-      <BentoBox />
-      <SocialProof />
+      <Frankenstein />
+      <Modules />
       <ProcessSteps />
-      <MarketStrategy />
       <MidPageCTA />
     </>
   );

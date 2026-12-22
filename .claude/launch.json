@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "core-site", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port=3010"], "port": 3010 }
+  ]
+}
