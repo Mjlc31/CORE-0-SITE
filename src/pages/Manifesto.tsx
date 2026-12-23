@@ -1,49 +1,49 @@
-import { motion } from 'motion/react';
-import { Terminal } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { PageHeader } from '../components/PageHeader';
+
+const VALUES = [
+  ['Precisão', 'Engenharia de verdade, medida em números.'],
+  ['Propriedade', 'O sistema é seu. Código, dados e regras.'],
+  ['Clareza', 'Falamos de dinheiro e tempo, não de jargão.'],
+  ['Calma', 'Operação que roda sem apagar incêndio.'],
+];
 
 export function Manifesto() {
   return (
-    <section className="min-h-screen pt-32 pb-20 relative z-10 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-1/4 left-0 w-1/2 h-1/2 bg-core-emerald/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-core-neon/5 rounded-full blur-[100px] pointer-events-none" />
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto"
-        >
-          <div className="flex items-center gap-3 mb-8 border border-core-emerald/40 bg-core-emerald/10 px-5 py-2 backdrop-blur-sm w-fit">
-            <Terminal className="w-4 h-4 text-core-neon" />
-            <span className="text-core-neon text-xs uppercase tracking-[0.3em] font-mono">Documento Fundacional</span>
-          </div>
-          
-          <h1 className="font-display text-5xl md:text-7xl font-black uppercase mb-12 tracking-tighter">
-            O Manifesto <span className="text-core-neon">CORE</span>
-          </h1>
-          
-          <div className="space-y-8 font-mono text-gray-400 text-lg leading-relaxed">
+    <section className="pt-32 md:pt-40 pb-20 md:pb-28">
+      <div className="container mx-auto px-4 md:px-6">
+        <PageHeader
+          meta="01 — Ideia de marca · Company Brain"
+          title={<>Mais uma ferramenta não resolve. <span className="text-emerald">Um cérebro, sim.</span></>}
+          lead="Por que a CORE existe e como pensamos cada sistema que entregamos."
+        />
+
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
+          <div className="flex flex-col gap-6 text-lg leading-relaxed text-ash max-w-2xl">
             <p>
-              A ineficiência é o inimigo invisível que corrói impérios por dentro. Sistemas legados, processos manuais e arquiteturas frágeis são os gargalos que impedem o verdadeiro potencial de escala.
+              A maioria das empresas cresce empilhando sistemas: um ERP, três planilhas, um CRM que ninguém usa e o WhatsApp segurando tudo. Nós chamamos isso de <strong className="text-bone font-medium">Efeito Frankenstein</strong>.
             </p>
             <p>
-              Nós não acreditamos em "soluções de prateleira" ou "transformação digital" superficial. Acreditamos em <strong className="text-white">engenharia de precisão</strong>. Acreditamos em construir a espinha dorsal tecnológica que permite que empresas dominem seus mercados sem atrito.
+              Cada peça resolve um pedaço. Nenhuma conversa com a outra. O resultado é gente boa gastando horas copiando dados de um lugar para outro, e decisões tomadas em cima de números em que ninguém confia.
             </p>
             <p>
-              A CORE nasceu para ser a força motriz por trás das operações mais complexas do mundo. Nós substituímos o caos por ordem determinística. Nós trocamos o esforço humano repetitivo por automação implacável.
-            </p>
-            <div className="border-l-2 border-core-neon pl-6 py-4 my-12 bg-gradient-to-r from-core-neon/5 to-transparent">
-              <p className="text-2xl md:text-3xl text-white font-display uppercase tracking-wider">
-                "Sistemas trabalham. Pessoas pensam."
-              </p>
-            </div>
-            <p>
-              Nossa missão é fornecer a infraestrutura invisível, porém indestrutível, que sustenta o crescimento exponencial. Quando a CORE opera, a ineficiência morre.
+              Nós construímos o contrário: um <strong className="text-bone font-medium">sistema operacional próprio</strong>, nativo em IA, que junta dados, processos e decisões num lugar só — e pertence à empresa, não a um fornecedor.
             </p>
           </div>
-        </motion.div>
+
+          <ul className="grid gap-4 sm:grid-cols-2 content-start">
+            {VALUES.map(([title, desc]) => (
+              <li key={title} className="rounded-[20px] border border-hairline bg-carbon p-6">
+                <p className="meta">{title}</p>
+                <p className="mt-3 font-display font-semibold text-xl leading-snug">{desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Link to="/diagnostico" className="mt-16 inline-flex items-center h-12 px-6 rounded-full bg-emerald text-on-emerald font-medium hover:bg-emerald-deep hover:text-bone transition-colors">
+          Agendar diagnóstico gratuito
+        </Link>
       </div>
     </section>
   );
